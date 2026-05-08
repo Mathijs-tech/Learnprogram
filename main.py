@@ -3,6 +3,7 @@ print("Welcome, I help you to learn your subject")
 number_onetofive = [1,2,3,4,5]
 good_geuss = {}
 bad_geuss = {}
+compliments = ["Nice!", "Excellent!", "Good job!", "Perfect!", "Unbelievable!", "Keep this up!", "Hidden Einstein??", "Sherlock; You👀"]
 while True:
   try:
     number = int(input("Enter the amount of words you want to learn: "))
@@ -32,5 +33,7 @@ while True:
   if user_input == number_onetofive[0]:
     for word, definition in words_dictionary.items():
       geuss = input(f"What is the word of {definition}?:  ") 
+      if geuss == word:
+        
       
     
