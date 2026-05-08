@@ -1,3 +1,4 @@
+import random
 print("Welcome, I help you to learn your subject")
 number_onetofive = [1,2,3,4,5]
 good_geuss = {}
@@ -15,8 +16,7 @@ def wordstolearn(amount_words):
     definition = input("Enter the meaning from your word: ")
     words_dictionary[word] = definition
 wordstolearn(number)
-set(words_dictionary)
-dict(words_dictionary)
+random.shuffle(words_dictionary)
 while True:
   print("1. Learn words")
   print("2. Learn definitions")
