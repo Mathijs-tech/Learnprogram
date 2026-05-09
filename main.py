@@ -30,29 +30,26 @@ while True:
       user_input = int(input("Enter your choice:  "))
       break
     except ValueError:
-       print("Enter a number from 1 to 6")
+      print("Enter a number from 1 to 6")
   if user_input == number_onetosix[0]:
     words_list = list(words_dictionary.items())
     random.shuffle(words_list)
     for word, definition in words_list:
-      geuss = input(f"What is the word of {definition}?:  ") 
+      geuss = input(f"What is the word of {definition}?:  ")
       if geuss == word:
         print(random.choice(compliments))
         good_geuss[word] = definition
       else:
         print(random.choice(no_compliments))
         bad_geuss[word] = definition
-     while len(bad_geuss) != 0:
+    while len(bad_geuss) != 0:
       wrong_words = list(bad_geuss.items())
       random.shuffle(wrong_words)
-       for word, definition in wrong_words:
-         geuss = input(f"What is the word of {definition}?:  ")
-          if geuss == word:
-            good_geuss[word] = definition
-            del bad_geuss[word]
-             print("Nice recovery")
-          else:
-            print("Lock in!")
-        
-      
-    
+      for word, definition in wrong_words:
+        geuss = input(f"What is the word of {definition}?:  ")
+        if geuss == word:
+          good_geuss[word] = definition
+          del bad_geuss[word]
+          print("Nice recovery")
+        else:
+          print("Lock in!")
