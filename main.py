@@ -1,9 +1,10 @@
 import random
 print("Welcome, I help you to learn your subject")
-number_onetofive = [1,2,3,4,5]
+number_onetosix = [1,2,3,4,5,6]
 good_geuss = {}
 bad_geuss = {}
-compliments = ["Nice!", "Excellent!", "Good job!", "Perfect!", "Unbelievable!", "Keep this up!", "Hidden Einstein??", "Sherlock; You👀"]
+compliments = ["Nice!", "Excellent!", "Good job!", "Perfect!", "Unbelievable!", "Keep this up!", "Hidden Einstein??", "Sherlock👀; You👀", "Bro thinks hes smart(Son)😭", "Not bad, kid", "Aura farmer", "next Shakespeare??", ""
+no_compliments = ["Try again", "Bro thinks hes smart(Son)😭", "capri-SON💀", "a Diezgrace, a diez-grace", "SONy💀", "Bad luck!", "Bro is not smart😭", "Better luck next time", "Remember this wrong answer!"]
 while True:
   try:
     number = int(input("Enter the amount of words you want to learn: "))
@@ -23,17 +24,23 @@ while True:
   print("2. Learn definitions")
   print("3. Scramble words")
   print("4. Show all words")
-  print("5. Exit")
+  print("5. New words")
+  print("6. Exit")
   while True:
     try:
       user_input = int(input("Enter your choice:  "))
       break
     except ValueError:
-       print("Enter a number from 1 to 5")
-  if user_input == number_onetofive[0]:
+       print("Enter a number from 1 to 6")
+  if user_input == number_onetosix[0]:
     for word, definition in words_dictionary.items():
       geuss = input(f"What is the word of {definition}?:  ") 
       if geuss == word:
+        print(random.choice(compliments))
+        good_geuss[word] = definition
+      else:
+        print(random.choice(no_compliments))
+        bad_geuss[word] = definition
         
       
     
