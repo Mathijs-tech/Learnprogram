@@ -42,6 +42,17 @@ while True:
       else:
         print(random.choice(no_compliments))
         bad_geuss[word] = definition
+     while len(bad_geuss) != 0:
+      wrong_words = list(bad_geuss.items())
+      random.shuffle(wrong_words)
+       for word, definition in wrong_words:
+         geuss = input(f"What is the word of {definition}?:  ")
+          if geuss == word:
+            good_geuss[word] = definition
+            del bad_geuss[word]
+             print("Nice recovery")
+          else:
+            print("Lock in!")
         
       
     
