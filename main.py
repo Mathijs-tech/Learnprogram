@@ -18,7 +18,6 @@ def wordstolearn(amount_words):
     definition = input("Enter the meaning from your word: ")
     words_dictionary[word] = definition
 wordstolearn(number)
-random.shuffle(words_dictionary)
 while True:
   print("1. Learn words")
   print("2. Learn definitions")
@@ -33,7 +32,9 @@ while True:
     except ValueError:
        print("Enter a number from 1 to 6")
   if user_input == number_onetosix[0]:
-    for word, definition in words_dictionary.items():
+    words_list = list(words_dictionary.items())
+    random.shuffle(words_list)
+    for word, definition in words_list:
       geuss = input(f"What is the word of {definition}?:  ") 
       if geuss == word:
         print(random.choice(compliments))
