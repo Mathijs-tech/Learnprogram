@@ -3,7 +3,7 @@ print("Welcome, I help you to learn your subject")
 number_onetosix = [1,2,3,4,5,6]
 good_geuss = {}
 bad_geuss = {}
-compliments = ["Nice!", "Excellent!", "Good job!", "Perfect!", "Unbelievable!", "Keep this up!", "Hidden Einstein??", "Sherlock👀; You👀", "Bro thinks hes smart(Son)😭", "Not bad, kid", "Aura farmer", "next Shakespeare??", ""
+compliments = ["Nice!", "Excellent!", "Good job!", "Perfect!", "Unbelievable!", "Keep this up!", "Hidden Einstein??", "Sherlock👀; You👀", "Bro thinks hes smart(Son)😭", "Not bad, kid", "Aura farmer", "next Shakespeare??"]
 no_compliments = ["Try again", "Bro thinks hes smart(Son)😭", "capri-SON💀", "a Diezgrace, a diez-grace", "SONy💀", "Bad luck!", "Bro is not smart😭", "Better luck next time", "Remember this wrong answer!"]
 while True:
   try:
