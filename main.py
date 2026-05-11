@@ -1,11 +1,26 @@
 import random
 print("Welcome, I help you to learn your subject")
-number_onetosix = [1,2,3,4,5,6]
+number_onetoseven= [1,2,3,4,5,6,7]
 good_geuss = {}
 bad_geuss = {}
 words_dictionary = {}
 compliments = ["Nice!", "Excellent!", "Good job!", "Perfect!", "Unbelievable!", "Keep this up!", "Hidden Einstein??", "Sherlock👀; You👀", "Bro thinks hes smart(Son)😭", "Not bad, kid", "Aura farmer", "next Shakespeare??"]
 no_compliments = ["Try again", "Bro thinks hes smart(Son)😭", "capri-SON💀", "a Diezgrace, a diez-grace", "SONy💀", "Bad luck!", "Bro is not smart😭", "Better luck next time", "Remember this wrong answer!"]
+def scramble(learnwords):
+  score = 0
+  max = len(learnwords)
+  for learnword in learnwords:
+    for letter in learnword:
+      result = []
+      scrambled = random.choices([letter, "."] weights = [40, 60] k = 1)[0]
+      result.append(scrambled)
+      geuss =  input(f"What is the complete word of {result}?:  ")
+      if geuss == learnword:
+        print("Correct!")
+        score += 1
+      else:
+        print(f"The word was {learnword}")
+  print(f"You scored {score} out of {max}!")
 while True:
   try:
     number = int(input("Enter the amount of words you want to learn: "))
@@ -22,16 +37,17 @@ while True:
   print("1. Learn words")
   print("2. Learn definitions")
   print("3. Scramble words")
-  print("4. Show all words")
-  print("5. New words")
-  print("6. Exit")
+  print("4. Scramble definitions")
+  print("5. Show words")
+  print("6. Add words")
+  print("7. Exit")
   while True:
     try:
       user_input = int(input("Enter your choice:  "))
       break
     except ValueError:
       print("Enter a number from 1 to 6")
-  if user_input == number_onetosix[0]:
+  if user_input == number_onetoseven[0]:
     words_list = list(words_dictionary.items())
     random.shuffle(words_list)
     for word, definition in words_list:
@@ -53,11 +69,10 @@ while True:
           print("Nice recovery")
         else:
           print(f"The word was {word}")
-        if len(bad_geuss) == 0:
-          good_geuss.clear()
-          print("You have completed this lesson")
+    good_geuss.clear()
+    print("You have completed this lesson")
 
-  elif user_input == number_onetosix[1]:
+  elif user_input == number_onetoseven[1]:
     words_list = list(words_dictionary.items())
     random.shuffle(words_list)
     for word, definition in words_list:
@@ -79,3 +94,10 @@ while True:
               print("Nice recovery")
             else:
                print(f"The definition was {definition}")
+        good_geuss.clear()
+        print("You have completed this lesson")
+  elif user_input == number_onetoseven[2]:
+    scramble(words_dictionary.keys())
+    
+    
+    
