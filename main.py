@@ -12,7 +12,7 @@ def scramble(learnwords):
   for learnword in learnwords:
     result = []
     for letter in learnword:
-      scrambled = random.choices([letter, "."] weights = [40, 60], k = 1)[0]
+      scrambled = random.choices([letter, "."], weights=[40, 60], k=1)[0]
       result.append(scrambled)
     geuss =  input(f"What is the complete word of {result}?:  ")
     if geuss == learnword:
@@ -83,19 +83,19 @@ while True:
       else:
         print(random.choice(no_compliments))
         bad_geuss[word] = definition
-        while len(bad_geuss) != 0:
-          wrong_words = list(bad_geuss.items())
-          random.shuffle(wrong_words)
-          for word, definition in wrong_words:
-            geuss = input(f"What is the definition of {word}?:  ")
-            if geuss == definition:
-              good_geuss[word] = definition
-              del bad_geuss[word]
-              print("Nice recovery")
-            else:
-               print(f"The definition was {definition}")
-        good_geuss.clear()
-        print("You have completed this lesson")
+    while len(bad_geuss) != 0:
+      wrong_words = list(bad_geuss.items())
+      random.shuffle(wrong_words)
+      for word, definition in wrong_words:
+        geuss = input(f"What is the definition of {word}?:  ")
+        if geuss == definition:
+          good_geuss[word] = definition
+          del bad_geuss[word]
+          print("Nice recovery")
+        else:
+          print(f"The definition was {definition}")
+    good_geuss.clear()
+    print("You have completed this lesson")
   elif user_input == number_onetoseven[2]:
     scramble(words_dictionary.keys())
     
