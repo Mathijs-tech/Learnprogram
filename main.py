@@ -9,8 +9,8 @@ no_compliments = ["Try again", "Bro thinks hes smart(Son)😭", "capri-SON💀",
 def scramble(learnwords):
   score = 0
   max = len(learnwords)
-  result = []
   for learnword in learnwords:
+    result = []
     for letter in learnword:
       scrambled = random.choices([letter, "."] weights = [40, 60], k = 1)[0]
       result.append(scrambled)
