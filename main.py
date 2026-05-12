@@ -9,17 +9,17 @@ no_compliments = ["Try again", "Bro thinks hes smart(Son)😭", "capri-SON💀",
 def scramble(learnwords):
   score = 0
   max = len(learnwords)
+  result = []
   for learnword in learnwords:
     for letter in learnword:
-      result = []
-      scrambled = random.choices([letter, "."] weights = [40, 60] k = 1)[0]
+      scrambled = random.choices([letter, "."] weights = [40, 60], k = 1)[0]
       result.append(scrambled)
-      geuss =  input(f"What is the complete word of {result}?:  ")
-      if geuss == learnword:
-        print("Correct!")
-        score += 1
-      else:
-        print(f"The word was {learnword}")
+    geuss =  input(f"What is the complete word of {result}?:  ")
+    if geuss == learnword:
+     print("Correct!")
+     score += 1
+    else:
+     print(f"The word was {learnword}")
   print(f"You scored {score} out of {max}!")
 while True:
   try:
