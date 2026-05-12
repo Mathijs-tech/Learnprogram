@@ -14,7 +14,8 @@ def scramble(learnwords):
     for letter in learnword:
       scrambled = random.choices([letter, "."], weights=[40, 60], k=1)[0]
       result.append(scrambled)
-    geuss =  input(f"What is the complete word of {result}?:  ")
+    for x in result:
+      
     if geuss == learnword:
      print("Correct!")
      score += 1
