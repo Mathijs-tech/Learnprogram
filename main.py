@@ -102,8 +102,5 @@ while True:
   elif user_input == number_onetoseven[3]:
     scramble(words_dictionary.values())
   elif user_input == number_onetoseven[4]:
-    all_words = [word, definition for word, definition in words_dictionary.items()]
-    print(all_words)
-    
-    
-    
+    for word, definition in words_dictionary.items():
+      print(f"{word}  {definition}")
