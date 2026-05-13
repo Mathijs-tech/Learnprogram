@@ -14,8 +14,8 @@ def scramble(learnwords):
     for letter in learnword:
       scrambled = random.choices([letter, "."], weights=[40, 60], k=1)[0]
       result.append(scrambled)
-      scramble = "".join(result)
-    geuss = input(f"What is the word of {scramble}?:  ")
+    scrambled_word = "".join(result)
+    geuss = input(f"What is the word of {scrambled_word}?:  ")
     if geuss == learnword:
      print("Correct!")
      score += 1
@@ -99,6 +99,11 @@ while True:
     print("You have completed this lesson")
   elif user_input == number_onetoseven[2]:
     scramble(words_dictionary.keys())
+  elif user_input == number_onetoseven[3]:
+    scramble(words_dictionary.values())
+  elif user_input == number_onetoseven[4]:
+    all_words = [word, definition for word, definition in words_dictionary.items()]
+    print(all_words)
     
     
     
