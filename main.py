@@ -14,8 +14,8 @@ def scramble(learnwords):
     for letter in learnword:
       scrambled = random.choices([letter, "."], weights=[40, 60], k=1)[0]
       result.append(scrambled)
-    for x in result:
-      
+      scramble = "".join(result)
+    geuss = input(f"What is the word of {scramble}?:  ")
     if geuss == learnword:
      print("Correct!")
      score += 1
