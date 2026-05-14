@@ -99,8 +99,24 @@ while True:
     print("You have completed this lesson")
   elif user_input == number_onetoseven[2]:
     scramble(words_dictionary.keys())
+    print("You have completed this lesson")
   elif user_input == number_onetoseven[3]:
     scramble(words_dictionary.values())
+    print("You have completed this lesson")
   elif user_input == number_onetoseven[4]:
     for word, definition in words_dictionary.items():
-      print(f"{word}  {definition}")
+      print(f"{word.ljust(15)} {definition}")
+   elif user_input == number_onetoseven[5]:
+     while True:
+       try:
+         number = int(input("Enter the amount of words you want to add: "))
+         break
+       except ValueError:
+         print("Enter a number")
+     wordstolearn(number)
+  elif user_input == number_onetoseven[6]:
+    break
+  else:
+    print("Enter a number from 1 to 6")
+print(random.choice(compliments))
+print("You'v completed your lessons!")
