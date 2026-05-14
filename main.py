@@ -47,7 +47,7 @@ while True:
       user_input = int(input("Enter your choice:  "))
       break
     except ValueError:
-      print("Enter a number from 1 to 6")
+      print("Enter a number from 1 to 7")
   if user_input == number_onetoseven[0]:
     words_list = list(words_dictionary.items())
     random.shuffle(words_list)
